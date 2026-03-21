@@ -4,12 +4,14 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace WinFormsApp1
 {
+    
     public partial class Form1 : Form
     {
 
         private double first_num;
-        private string action;
+        private string action = "";
 
+        private Calculator calculator = new Calculator();
         public Form1()
         {
             InitializeComponent();
@@ -70,7 +72,7 @@ namespace WinFormsApp1
 
         private void b_len_Click(object sender, EventArgs e)
         {
-            math_action("lenght");
+            math_action("length");
         }
 
         private void math_action(string action)
@@ -82,30 +84,22 @@ namespace WinFormsApp1
 
         private void ravno_click(object sender, EventArgs e)
         {
-            if (action == " ")
+            if (string.IsNullOrEmpty(action))
                 return;
-            double second = Convert.ToDouble(this.okno.Text);
-            double res = 0;
 
-            switch (this.action)
-            {
-                case "+": res = this.first_num + second; break;
-                case "-": res = this.first_num - second; break;
-                case "*": res = this.first_num * second; break;
-                case "/": res = this.first_num / second; break;
-                case "^": res = (int)Math.Pow(this.first_num, second); break;
-                case "grad(1)": res = Math.Atan(second / this.first_num) * (180 / Math.PI); break;
-                case "grad(2)": res = Math.Atan(this.first_num / second) * (180 / Math.PI); break;
-                case "lenght": res = Math.Sqrt(Math.Pow(this.first_num, 2) + Math.Pow(second, 2)); break;
-            }
+            double second = Convert.ToDouble(this.okno.Text);
+
+            double res = calculator.Calculate(first_num, second, action);
+
             this.okno.Text = res.ToString();
+            
         }
 
         private void b_clear_Click(object sender, EventArgs e)
         {
             this.okno.Text = "0";
             this.first_num = 0;
-            this.action = " ";
+            this.action = "";
         }
 
         private void b_dot_Click(object sender, EventArgs e)
